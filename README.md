@@ -1,162 +1,224 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aloeva Diana - Esthéticienne à Lille</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Open+Sans&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Open Sans', sans-serif;
-      background: #fffafc;
-      color: #333;
-    }
-    header {
-      background: #f8e8ef;
-      padding: 2rem;
-      text-align: center;
-    }
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      margin: 0;
-    }
-    header p {
-      font-size: 1.2rem;
-      margin-top: 0.5rem;
-    }
-    nav {
-      display: flex;
-      justify-content: center;
-      background: #ffe6f0;
-      gap: 2rem;
-      padding: 1rem;
-    }
-    nav a {
-      color: #c94f7c;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    section {
-      padding: 2rem;
-      max-width: 800px;
-      margin: auto;
-    }
-    h2 {
-      color: #b0456b;
-      font-family: 'Playfair Display', serif;
-    }
-    .services-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-    .service {
-      background: #fff;
-      padding: 1rem;
-      border: 1px solid #f0dce5;
-      border-radius: 10px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.05);
-    }
-    .contact, .booking-form {
-      background: #fef0f5;
-      padding: 1.5rem;
-      border-radius: 10px;
-      margin-top: 1rem;
-    }
-    form input, form select, form textarea {
-      width: 100%;
-      padding: 0.5rem;
-      margin-top: 0.5rem;
-      margin-bottom: 1rem;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-    form button {
-      background: #c94f7c;
-      color: white;
-      padding: 0.75rem 1.5rem;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    footer {
-      text-align: center;
-      background: #f8e8ef;
-      padding: 1rem;
-      margin-top: 2rem;
-      font-size: 0.9rem;
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-translate="site_title">Mon site</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        header {
+            background: #2c2c2c;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s, transform 0.3s;
+        }
+        nav a:hover {
+            color: #ffcc00;
+            transform: scale(1.1);
+        }
+        .lang-switcher button {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            border-radius: 4px;
+            margin-left: 8px;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .lang-switcher button:hover {
+            background: #ffcc00;
+            color: #2c2c2c;
+        }
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 60px 20px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        section:nth-child(even) {
+            background: #f9f9f9;
+        }
+        h1, h2 {
+            color: #2c2c2c;
+        }
+        footer {
+            background: #2c2c2c;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <h1>Aloeva Diana</h1>
-    <p>Professionnelle de la beauté à Lille</p>
-  </header>
-  <nav>
-    <a href="#about">About / О себе / À propos</a>
-    <a href="#services">Services / Услуги / Prestations</a>
-    <a href="#booking">Booking / Запись / Rendez-vous</a>
-    <a href="#contact">Contact / Контакты</a>
-  </nav>  <section id="about">
-    <h2>About Diana / О Диане / À propos de Diana</h2>
-    <p>Certified beauty specialist with a delicate and personalized approach. Trilingual (FR / RU / EN). Cabinet situé au coeur de Lille, dans un espace moderne et accueillant. Прием по адресу: 107 Av. de la République, 59160 Lille.</p>
-  </section>  <section id="services">
-    <h2>Services / Услуги / Prestations</h2>
-    <div class="services-list">
-      <div class="service">
-        <strong>Eyebrow & Eyelash Tinting / Окрашивание / Teinture</strong>
-        <p>30 minutes — 25 €</p>
-      </div>
-      <div class="service">
-        <strong>Upper Lip / Верхняя губа / Lèvre supérieure</strong>
-        <p>15 minutes — 10 €</p>
-      </div>
-      <div class="service">
-        <strong>Lash Extensions / Наращивание ресниц / Extensions</strong>
-        <p>2h 20min — 50 €</p>
-      </div>
-      <div class="service">
-        <strong>Manicure + Gel Polish / Маникюр + гель-лак / Manucure</strong>
-        <p>1h 15min — 45 €</p>
-      </div>
-      <div class="service">
-        <strong>Nail Extensions / Наращивание ногтей / Pose d'ongles</strong>
-        <p>1h 45min — 60 €</p>
-      </div>
+<body onload="setLanguage('fr')">
+
+<header>
+    <nav>
+        <a href="#home" data-translate="menu_home">Accueil</a>
+        <a href="#about" data-translate="menu_about">À propos</a>
+        <a href="#services" data-translate="menu_services">Services</a>
+        <a href="#gallery" data-translate="menu_gallery">Galerie</a>
+        <a href="#contact" data-translate="menu_contact">Contact</a>
+    </nav>
+    <div class="lang-switcher">
+        <button onclick="setLanguage('fr')">🇫🇷</button>
+        <button onclick="setLanguage('ru')">🇷🇺</button>
+        <button onclick="setLanguage('en')">🇬🇧</button>
     </div>
-  </section>  <section id="booking" class="booking-form">
-    <h2>Book a Session / Записаться / Prendre RDV</h2>
-    <form action="https://t.me/aloeva_diana" method="get">
-      <label>Full Name / Имя / Nom complet</label>
-      <input type="text" name="name" required><label>Phone / Телефон / Téléphone</label>
-  <input type="tel" name="phone" required>
+</header>
 
-  <label>Service / Услуга / Prestation</label>
-  <select name="service">
-    <option>Eyebrow & Lash Tint</option>
-    <option>Upper Lip</option>
-    <option>Lash Extensions</option>
-    <option>Manicure + Gel Polish</option>
-    <option>Nail Extensions</option>
-  </select>
+<section id="home">
+    <h1 data-translate="home_title">Bienvenue</h1>
+    <p data-translate="home_text">Ceci est la page d'accueil de votre nouveau site.</p>
+</section>
 
-  <label>Date & Time / Дата и время / Date et heure</label>
-  <input type="datetime-local" name="datetime">
+<section id="about">
+    <h2 data-translate="about_title">À propos</h2>
+    <p data-translate="about_text">Ici, vous pouvez présenter votre entreprise.</p>
+</section>
 
-  <button type="submit">Send via Telegram</button>
-</form>
+<section id="services">
+    <h2 data-translate="services_title">Nos services</h2>
+    <p data-translate="services_text">Décrivez ce que vous offrez aux clients.</p>
+</section>
 
-  </section>  <section id="contact" class="contact">
-    <h2>Contact / Контакты / Coordonnées</h2>
-    <p><strong>Adresse:</strong> 107 Av. de la République, 59160 Lille</p>
-    <p><strong>Tél / Тел:</strong> 07 68 31 54 84</p>
-    <p><strong>Instagram:</strong> <a href="https://www.instagram.com/dv_visage" target="_blank">@dv_visage</a></p>
-    <p><strong>Telegram:</strong> <a href="https://t.me/aloeva_diana" target="_blank">@aloeva_diana</a></p>
-  </section>  <footer>
-    &copy; 2025 Aloeva Diana. Tous droits réservés.
-  </footer>
+<section id="gallery">
+    <h2 data-translate="gallery_title">Galerie</h2>
+    <p data-translate="gallery_text">Ajoutez des photos et vidéos de vos travaux.</p>
+</section>
+
+<section id="contact">
+    <h2 data-translate="contact_title">Contact</h2>
+    <p data-translate="contact_text">Indiquez votre adresse, téléphone et email.</p>
+</section>
+
+<footer>
+    <p data-translate="footer_text">Tous droits réservés © 2025</p>
+</footer>
+
+<script>
+    const translations = {
+        ru: {
+            site_title: "Мой сайт",
+            menu_home: "Главная",
+            menu_about: "О нас",
+            menu_services: "Услуги",
+            menu_gallery: "Галерея",
+            menu_contact: "Контакты",
+            home_title: "Добро пожаловать",
+            home_text: "Это главная страница вашего нового сайта.",
+            about_title: "О нас",
+            about_text: "Здесь будет информация о вашей компании.",
+            services_title: "Наши услуги",
+            services_text: "Опишите, что вы предлагаете клиентам.",
+            gallery_title: "Галерея",
+            gallery_text: "Добавьте фото и видео ваших работ.",
+            contact_title: "Контакты",
+            contact_text: "Укажите адрес, телефон и email.",
+            footer_text: "Все права защищены © 2025"
+        },
+        fr: {
+            site_title: "Mon site",
+            menu_home: "Accueil",
+            menu_about: "À propos",
+            menu_services: "Services",
+            menu_gallery: "Galerie",
+            menu_contact: "Contact",
+            home_title: "Bienvenue",
+            home_text: "Ceci est la page d'accueil de votre nouveau site.",
+            about_title: "À propos",
+            about_text: "Ici, vous pouvez présenter votre entreprise.",
+            services_title: "Nos services",
+            services_text: "Décrivez ce que vous offrez aux clients.",
+            gallery_title: "Galerie",
+            gallery_text: "Ajoutez des photos et vidéos de vos travaux.",
+            contact_title: "Contact",
+            contact_text: "Indiquez votre adresse, téléphone et email.",
+            footer_text: "Tous droits réservés © 2025"
+        },
+        en: {
+            site_title: "My Website",
+            menu_home: "Home",
+            menu_about: "About Us",
+            menu_services: "Services",
+            menu_gallery: "Gallery",
+            menu_contact: "Contact",
+            home_title: "Welcome",
+            home_text: "This is the homepage of your new site.",
+            about_title: "About Us",
+            about_text: "Here will be information about your company.",
+            services_title: "Our Services",
+            services_text: "Describe what you offer to customers.",
+            gallery_title: "Gallery",
+            gallery_text: "Add photos and videos of your work.",
+            contact_title: "Contact",
+            contact_text: "Enter your address, phone and email.",
+            footer_text: "All rights reserved © 2025"
+        }
+    };
+
+    function setLanguage(lang) {
+        document.querySelectorAll('[data-translate]').forEach(el => {
+            const key = el.getAttribute('data-translate');
+            if (translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+    }
+
+    // Плавное появление секций при скролле
+    function onScroll() {
+        const sections = document.querySelectorAll('section');
+        const triggerBottom = window.innerHeight * 0.85;
+
+        sections.forEach(section => {
+            const sectionTop = section.getBoundingClientRect().top;
+
+            if(sectionTop < triggerBottom) {
+                section.classList.add('visible');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', onScroll);
+    window.addEventListener('load', onScroll);
+</script>
+
 </body>
 </html>
